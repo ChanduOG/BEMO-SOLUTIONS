@@ -56,6 +56,7 @@
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Document Autopilot", "description": "Extract data from invoices, CVs, policies or forms into your systems, with human review."}},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI Knowledge Assistant", "description": "An assistant that answers only from your approved documents and procedures, with access controls."}},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website + Lead System", "description": "A conversion-focused website connected to an automated lead-handling system."}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ads & growth marketing", "description": "Google and Meta ads, SEO and Google Business Profile, connected to automatic follow-up."}},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Care Plan", "description": "Monthly monitoring, fixes, updates and small improvements."}}
         ]
       }
@@ -261,7 +262,7 @@ footer a{color:#fff}
     Buttons with data-interest="…" pre-tick that service in the form.
   - BOOKING LINK: put your Calendly / Cal.com link in data-booking on <main> (search "data-booking").
     When it's set, a "Pick a time now" button appears next to the form. Leave it empty to hide it.
-  - FORM: data-endpoint on the form = the same n8n webhook as the home page (/webhook/bemo-lead).
+  - FORM: goes straight into the CRM database (see the note above the form).
     Every enquiry from this page has  source: "bemo-solutions-international"  so you can tell them apart.
   - VIDEO: once you have a short Loom demo, paste its embed code in the "What we built" panel (search "LOOM").
 -->
@@ -367,6 +368,13 @@ footer a{color:#fff}
         <p>A fast, modern website built to win enquiries, connected to automated lead handling from day one.</p>
         <ul class="ticks"><li>Designed around your best clients</li><li>SEO basics and analytics</li><li>Includes the Lead Leak Fix essentials</li></ul>
         <a href="#contact" class="btn btn-line pkg-cta" data-interest="Website">Book a session about this</a>
+      </div>
+      <div class="pkg">
+        <span class="tag">Growth</span>
+        <h3>Ads That Fill Your Diary</h3>
+        <p>Google and Meta ads aimed at the clients you actually want, wired into instant replies and follow-up so every enquiry gets an answer.</p>
+        <ul class="ticks"><li>Google Ads, Meta Ads and Google Business Profile</li><li>Landing page and tracking set up properly</li><li>Monthly report in plain English</li></ul>
+        <a href="#contact" class="btn btn-line pkg-cta" data-interest="Ads & marketing">Book a session about this</a>
       </div>
       <div class="pkg">
         <span class="tag">Ongoing</span>
@@ -494,12 +502,15 @@ footer a{color:#fff}
 
     <div>
       <!--
-        CONNECT THE FORM: use the SAME n8n webhook as the home page form (…/webhook/bemo-lead).
-        Enquiries from this page carry  source: "bemo-solutions-international", plus country and timeZone.
-        Leave data-endpoint empty and the form opens the visitor's email app, addressed to data-email.
+        FORM CONNECTION (no n8n, no cost): submissions go straight into the CRM database
+        (Supabase function bemo_web_intake). The CRM shows them in the Intake Inbox, and the
+        database emails you an alert and thanks the sender (via Brevo free).
+        data-key is Supabase's public "publishable" key: safe in a web page, it can only call public functions.
+        If data-endpoint is empty, the form opens the visitor's email app instead.
       -->
       <form class="lead-form" id="leadForm" novalidate
-            data-endpoint="https://compuden-bokang.app.n8n.cloud/webhook/bemo-lead"
+            data-endpoint="https://ojydlxxqykpnkymnlxju.supabase.co/rest/v1/rpc/bemo_web_intake"
+            data-key="sb_publishable_4lSvu_byt7w-u1GMJvwVNQ_ATTbbS-U"
             data-email="emekamokotjo@bemosolutions.co.za">
         <div id="formFields">
           <h3>Book your free session</h3>
@@ -539,6 +550,7 @@ footer a{color:#fff}
             <label><input type="checkbox" name="interest" value="Document Autopilot"><span>Document Autopilot</span></label>
             <label><input type="checkbox" name="interest" value="AI Knowledge Assistant"><span>AI Assistant</span></label>
             <label><input type="checkbox" name="interest" value="Website"><span>Website</span></label>
+            <label><input type="checkbox" name="interest" value="Ads & marketing"><span>Ads &amp; marketing</span></label>
             <label><input type="checkbox" name="interest" value="Care Plan"><span>Care Plan</span></label>
             <label><input type="checkbox" name="interest" value="Agency partnership" id="intPartner"><span>Agency partnership</span></label>
           </div>
@@ -625,7 +637,7 @@ document.querySelectorAll('[data-partner]').forEach(a => a.addEventListener('cli
   if (hit) document.getElementById('country').value = hit[1];
 })();
 
-// ---- Lead form: POSTs JSON to data-endpoint (the n8n webhook), or falls back to email ----
+// ---- Lead form: POSTs JSON to data-endpoint (the CRM database), or falls back to email ----
 const form = document.getElementById('leadForm');
 const submitBtn = form.querySelector('button[type="submit"]');
 const submitHTML = submitBtn.innerHTML;
@@ -688,8 +700,8 @@ form.addEventListener('submit', async e => {
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
-      headers: {'Content-Type': 'text/plain;charset=utf-8'}, // simple request, no CORS preflight
-      body: JSON.stringify(lead),
+      headers: {'Content-Type': 'application/json', apikey: form.dataset.key},
+      body: JSON.stringify({p: lead}),
       signal: ctrl.signal
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);

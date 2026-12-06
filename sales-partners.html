@@ -346,15 +346,15 @@ footer a{color:#fff}
 
     <div>
       <!--
-        CONNECT THE FORM:
-        data-endpoint = an n8n webhook Production URL for partner applications.
-                        Use a SEPARATE webhook from the client form (bemo-lead), so applicants
-                        don't get the client "discovery call" emails or land in the client pipeline.
-                        Leave it empty and the form opens the applicant's email app, addressed to data-email.
-        Every submission has  type: "sales-partner-application"  so n8n can tell it apart.
+        FORM CONNECTION (no n8n, no cost): submissions go straight into the CRM database
+        (Supabase function bemo_web_intake). The CRM shows them in the Intake Inbox, and the
+        database emails you an alert and thanks the sender (via Brevo free).
+        data-key is Supabase's public "publishable" key: safe in a web page, it can only call public functions.
+        If data-endpoint is empty, the form opens the visitor's email app instead.
       -->
       <form class="lead-form" id="partnerForm" novalidate
-            data-endpoint=""
+            data-endpoint="https://ojydlxxqykpnkymnlxju.supabase.co/rest/v1/rpc/bemo_web_intake"
+            data-key="sb_publishable_4lSvu_byt7w-u1GMJvwVNQ_ATTbbS-U"
             data-email="emekamokotjo@bemosolutions.co.za">
         <div id="formFields">
           <h3>Partner application</h3>
@@ -433,7 +433,7 @@ const rate = document.querySelector('main').dataset.rate;
 document.querySelectorAll('.rate').forEach(el => el.textContent = rate);
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-// Partner application form: POSTs JSON to data-endpoint (an n8n webhook), or falls back to email.
+// Partner application form: POSTs JSON to data-endpoint (the CRM database), or falls back to email.
 const form = document.getElementById('partnerForm');
 const submitBtn = form.querySelector('button[type="submit"]');
 const submitHTML = submitBtn.innerHTML;
@@ -497,8 +497,8 @@ form.addEventListener('submit', async e => {
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
-      headers: {'Content-Type': 'text/plain;charset=utf-8'}, // simple request, no CORS preflight
-      body: JSON.stringify(app),
+      headers: {'Content-Type': 'application/json', apikey: form.dataset.key},
+      body: JSON.stringify({p: app}),
       signal: ctrl.signal
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);

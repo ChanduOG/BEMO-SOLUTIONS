@@ -206,6 +206,17 @@
                 "@id": "https://www.bemosolutions.co.za/#organization"
               }
             }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ads & growth marketing",
+              "description": "Google and Meta ads, SEO and Google Business Profile, connected to automatic follow-up so no enquiry goes cold.",
+              "provider": {
+                "@id": "https://www.bemosolutions.co.za/#organization"
+              }
+            }
           }
         ]
       }
@@ -1272,11 +1283,11 @@ section[id]:not([data-sc-act="pin"]):not([data-sc-act="pan"]){scroll-margin-top:
 </section>
 
 <!-- CAPABILITIES: the range travels sideways -->
-<section class="bg-2 services-pan" id="services" data-sc-act="pan" data-sc-span="3.4" data-trace="Services">
+<section class="bg-2 services-pan" id="services" data-sc-act="pan" data-sc-span="3.8" data-trace="Services">
   <div class="svc-stage" data-sc-stage>
     <div class="svc-rail" data-sc-pan="0.04">
       <div class="svc-intro">
-        <h2 class="sec-title">7 ways we make your business <span class="grad-text">work better.</span></h2>
+        <h2 class="sec-title">8 ways we make your business <span class="grad-text">work better.</span></h2>
         <p class="sec-sub">From a single automation to a full custom platform: we design, build, connect and maintain the systems behind your operations.</p>
       </div>
       <article class="card svc-card">
@@ -1321,6 +1332,18 @@ section[id]:not([data-sc-act="pin"]):not([data-sc-act="pan"]){scroll-margin-top:
           </div>
         </div>
         <div class="body"><h4>Websites &amp; platforms</h4><p>Websites, client portals, dashboards and custom business apps.</p></div>
+      </article>
+      <article class="card svc-card">
+        <div class="demo" aria-hidden="true">
+          <div class="monitor">
+            <div class="mon-row"><i class="dot"></i>Google Ads<em>Live</em></div>
+            <div class="mon-row"><i class="dot"></i>Meta Ads<em>Live</em></div>
+            <div class="mon-row"><i class="dot"></i>New enquiry to CRM<em>Instant reply</em></div>
+            <div class="uptime"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="uptime-cap"><span>Enquiries, 30 days</span><span>Today</span></div>
+          </div>
+        </div>
+        <div class="body"><h4>Ads &amp; growth marketing</h4><p>Google and Meta ads, SEO and your Google Business Profile, wired straight into automatic follow-up so no enquiry goes cold.</p></div>
       </article>
       <article class="card svc-card">
         <div class="demo" aria-hidden="true">
@@ -1541,13 +1564,15 @@ section[id]:not([data-sc-act="pin"]):not([data-sc-act="pan"]){scroll-margin-top:
 
     <div class="reveal">
       <!--
-        CONNECT THE FORM:
-        data-endpoint = your n8n webhook Production URL (https://…/webhook/bemo-lead).
-                        See BEMO-Setup-Guide.pdf, Part D.
-        data-email    = fallback address shown on errors / used if no endpoint is set
+        FORM CONNECTION (no n8n, no cost): submissions go straight into the CRM database
+        (Supabase function bemo_web_intake). The CRM shows them in the Intake Inbox, and the
+        database emails you an alert and thanks the sender (via Brevo free).
+        data-key is Supabase's public "publishable" key: safe in a web page, it can only call public functions.
+        If data-endpoint is empty, the form opens the visitor's email app instead.
       -->
       <form class="lead-form" id="leadForm" novalidate
-            data-endpoint="https://compuden-bokang.app.n8n.cloud/webhook/bemo-lead"
+            data-endpoint="https://ojydlxxqykpnkymnlxju.supabase.co/rest/v1/rpc/bemo_web_intake"
+            data-key="sb_publishable_4lSvu_byt7w-u1GMJvwVNQ_ATTbbS-U"
             data-email="emekamokotjo@bemosolutions.co.za">
         <div id="formFields">
           <h3>Book your free discovery call</h3>
@@ -1574,6 +1599,7 @@ section[id]:not([data-sc-act="pin"]):not([data-sc-act="pan"]){scroll-margin-top:
             <label><input type="checkbox" name="interest" value="Automation"><span>Automation</span></label>
             <label><input type="checkbox" name="interest" value="AI"><span>AI systems</span></label>
             <label><input type="checkbox" name="interest" value="Website"><span>Website / platform</span></label>
+            <label><input type="checkbox" name="interest" value="Ads & marketing"><span>Ads &amp; marketing</span></label>
             <label><input type="checkbox" name="interest" value="Partnership"><span>Partnership</span></label>
           </div>
           <div class="field"><label for="msg">What's slowing your business down?</label><textarea id="msg" name="message" placeholder="e.g. We spend hours every week chasing documents and updating spreadsheets..."></textarea></div>
@@ -1886,7 +1912,7 @@ document.querySelectorAll('[data-industry]').forEach(a => a.addEventListener('cl
   document.getElementById('industry').value = a.dataset.industry;
 }));
 
-// Lead form: POSTs JSON to the URL in the form's data-endpoint attribute (the n8n webhook).
+// Lead form: POSTs JSON to the URL in the form's data-endpoint attribute (the CRM database).
 // If no endpoint is set but data-email is, it falls back to opening the visitor's email app.
 const form = document.getElementById('leadForm');
 const submitBtn = form.querySelector('button[type="submit"]');
@@ -1950,10 +1976,8 @@ form.addEventListener('submit', async e => {
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
-      // text/plain keeps this a "simple" cross-site request (no CORS preflight), which n8n webhooks don't reliably answer.
-      // The body is still JSON; the script parses it.
-      headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify(lead),
+      headers: {'Content-Type': 'application/json', apikey: form.dataset.key},
+      body: JSON.stringify({p: lead}),
       signal: ctrl.signal
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
