@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your document | BEMO-SOLUTIONS</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ojydlxxqykpnkymnlxju.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="brand/bemo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1220;--ink:#0B1220;--text:#1A2233;--muted:#5E6782;--line:#E6E9F2;--field:#8A93A8;--bg-2:#F6F8FC;--blue:#0A7F8E;--cyan:#20C7D9;--soft:#E2F7F9;--red:#B42318}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Urbanist,system-ui,sans-serif;font-weight:500;font-size:16px;color:var(--text);background:var(--bg-2);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px;width:100%}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+header img{display:block;height:42px;width:auto}
+main{flex:1;padding:36px 0 56px}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,5vw,38px);color:var(--ink);line-height:1.15;text-wrap:balance}
+h2{font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--ink);line-height:1.25;margin-bottom:16px}
+.lead{color:var(--muted);font-size:17px;margin:10px 0 26px;max-width:62ch}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:18px}
+.msg{text-align:center;max-width:520px;margin:40px auto;padding:38px 30px}
+.msg h1{font-size:28px;margin-bottom:10px}.msg p{color:var(--muted)}
+a{color:var(--blue);font-weight:600}
+.f{margin-bottom:20px}.f:last-child{margin-bottom:0}
+label,.lab{display:block;font-weight:700;color:var(--ink);margin-bottom:6px}
+.hint{display:block;font-size:14px;font-weight:500;color:var(--muted);margin:-3px 0 7px}
+input[type=text],input[type=date],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--field);border-radius:10px;padding:11px 13px;min-height:48px}
+textarea{min-height:104px;resize:vertical;display:block}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:var(--text);cursor:pointer;margin:4px 0 20px}
+.tick input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:12px;background:var(--cyan);color:var(--navy);font:inherit;font-weight:700;border:0;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:hover{background:#3DD3E3}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.sec{background:#fff;border:1px solid var(--field);color:var(--ink)}.btn.sec:hover{background:var(--bg-2)}
+.btn.sm{min-height:42px;padding:8px 16px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.err{color:var(--red);font-weight:600;margin-top:14px}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;color:var(--ink);margin-bottom:18px}
+.saved{font-size:14px;color:var(--muted);white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:-8px 0 24px}.bar i{display:block;height:100%;width:0;background:var(--cyan);transition:width .3s}
+iframe{display:block;width:100%;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:18px;min-height:420px}
+.seg{display:inline-flex;border:1px solid var(--field);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.seg button{font:inherit;font-size:15px;font-weight:700;border:0;background:#fff;color:var(--muted);padding:9px 18px;min-height:42px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.pad{position:relative;border:1px solid var(--field);border-radius:12px;background:#fff;height:170px}
+.pad canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;border-radius:12px}
+.pad::after{content:"";position:absolute;left:24px;right:24px;bottom:42px;border-bottom:1px solid var(--line);pointer-events:none}
+.pad button{position:absolute;right:8px;top:8px}
+.typed{display:grid;place-items:center;font:italic 600 clamp(28px,7vw,42px)/1.1 Fraunces,Georgia,serif;color:var(--ink);padding:0 16px;text-align:center;height:100%;overflow:hidden}
+#code{max-width:220px;font-size:24px;letter-spacing:.3em;font-weight:700;text-align:center}
+.step{border-top:1px solid var(--line);padding-top:22px;margin-top:4px}
+footer{padding:20px 0;font-size:14px;color:var(--muted);text-align:center}
+@media (max-width:640px){ .card{padding:22px 18px} .two{grid-template-columns:1fr} main{padding-top:26px} .btn{width:100%} .btn.sm{width:auto} .pad .btn{width:auto} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="brand/bemo-logo.svg" alt="BEMO-SOLUTIONS" width="204" height="64"><span id="top"></span></div></header>
+<!--
+  Clients answer questionnaires and sign contracts here. Links look like  sign.html#TOKEN .
+  The part after # never reaches any web server log. It is checked by the CRM database
+  (crm/supabase/7-online-documents.sql). All behaviour is in js/sign.js.
+-->
+<main id="main" data-endpoint="https://ojydlxxqykpnkymnlxju.supabase.co/rest/v1/rpc/" data-key="sb_publishable_4lSvu_byt7w-u1GMJvwVNQ_ATTbbS-U">
+  <div class="wrap" id="app"><div class="card msg" role="status"><p>Opening your document…</p></div></div>
+  <noscript><div class="wrap"><div class="card msg"><h1>Please turn on JavaScript</h1><p>This page needs it to show your document. You can also reply to our email and we will send it as a PDF.</p></div></div></noscript>
+</main>
+<footer>BEMO-SOLUTIONS · <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></footer>
+<script src="js/sign.js"></script>
+</body>
+</html>
